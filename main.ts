@@ -1,0 +1,16 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+const A = "Mara Venn,34,amber eyes,left-eye mole,right-brow scar,left-part black bob,tooth gap";
+const lines: string[] = [];
+lines.push("MARA'S ANCHOR STRING — SAME FACE, SAME LIGHT, ANY SCENE");
+lines.push("TEMPLATE [A verbatim],[pose],[wardrobe],[scene],STYLE,LIGHT; swap slots only.");
+lines.push("STYLE matte gouache, dry-brush grain; palette #1E3A3A #C96F2E #E8DCC3 #7A2E2E.");
+lines.push("LIGHT 3200K key left 45°, shadow right, catchlight 10 o'clock, fill:key 1:4.");
+lines.push("LOCK seed481516 CFG6.5 steps32 denoise0.55 face-ref0.85; seed±3 pose only.");
+lines.push("NEG different woman,right mole,blue eyes,long hair,airbrushed skin,neon,text.");
+lines.push(`1 ${A}, laughing, rust coat, rainy tram stop +STYLE+LIGHT`);
+lines.push(`2 ${A}, reading, cream sweater, night train +STYLE+LIGHT`);
+lines.push(`3 ${A}, waving, teal raincoat, dawn market +STYLE+LIGHT`);
+lines.push("CHECK reject if mole/scar flips, eyes≠amber, parting mirrors, catchlight≠10, shadow left, off-palette, grain gone. Fix: re-paste A.");
+const text = lines.join("\n") + "\n";
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", text, "utf8");
